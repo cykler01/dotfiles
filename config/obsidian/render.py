@@ -165,8 +165,8 @@ body,
   --ribbon-background-collapsed: {surfaceContainer};
   --tab-container-background: {surfaceContainer};
   --tab-background-active: {surface};
-  --tab-text-color-focused-active: {onSurface};
-  --tab-text-color-focused-active-current: {onSurface};
+  --tab-text-color-focused-active: {onSecondaryContainer};
+  --tab-text-color-focused-active-current: {onPrimaryContainer};
   --tab-outline-color: transparent;
   --tab-divider-color: transparent;
   --status-bar-background: {surfaceContainerHigh};
@@ -356,8 +356,9 @@ body,
 }}
 
 .workspace-tab-header.is-active .workspace-tab-header-inner-title,
-.workspace-tab-header.is-active .workspace-tab-header-inner-icon {{
-  color: {onSecondaryContainer};
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.workspace-tab-header.is-active .workspace-tab-header-inner-close-button {{
+  color: {onSecondaryContainer} !important;
 }}
 
 .mod-root .workspace-tab-header.is-active.mod-active {{
@@ -365,8 +366,9 @@ body,
 }}
 
 .mod-root .workspace-tab-header.is-active.mod-active .workspace-tab-header-inner-title,
-.mod-root .workspace-tab-header.is-active.mod-active .workspace-tab-header-inner-icon {{
-  color: {onPrimaryContainer};
+.mod-root .workspace-tab-header.is-active.mod-active .workspace-tab-header-inner-icon,
+.mod-root .workspace-tab-header.is-active.mod-active .workspace-tab-header-inner-close-button {{
+  color: {onPrimaryContainer} !important;
 }}
 
 .workspace-tab-header-inner {{
@@ -741,6 +743,40 @@ def accent_hsl(value: str) -> tuple[int, int, int]:
     return round(h * 360), round(s * 100), round(l * 100)
 
 
+def luminance(value: str) -> float:
+    v = value.lstrip("#")
+    out = []
+    for i in (0, 2, 4):
+        c = int(v[i : i + 2], 16) / 255
+        out.append(c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * out[0] + 0.7152 * out[1] + 0.0722 * out[2]
+
+
+def contrast(a: str, b: str) -> float:
+    la, lb = sorted((luminance(a), luminance(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+# (background, text, fallbacks) - some scheme variants (e.g. "content") make
+# containers bright, so the paired "on" colour can end up unreadable.
+READABLE_PAIRS = [
+    ("primary", "onPrimary", ["onPrimaryFixed", "surface", "onSurface"]),
+    ("primaryContainer", "onPrimaryContainer", ["onPrimaryFixed", "surface", "onSurface"]),
+    ("secondaryContainer", "onSecondaryContainer", ["onSecondaryFixed", "onSurface", "surface"]),
+    ("tertiaryContainer", "onTertiaryContainer", ["onTertiaryFixed", "surface", "onSurface"]),
+    ("error", "onError", ["surface", "onSurface"]),
+    ("inverseSurface", "inverseOnSurface", ["surface", "onSurface"]),
+]
+MIN_CONTRAST = 6.0
+
+
+def fix_contrast(colours: dict[str, str]) -> None:
+    for bg, fg, fallbacks in READABLE_PAIRS:
+        options = [colours[fg]] + [colours[f] for f in fallbacks if f in colours]
+        good = [c for c in options if contrast(colours[bg], c) >= MIN_CONTRAST]
+        colours[fg] = good[0] if good else max(options, key=lambda c: contrast(colours[bg], c))
+
+
 def find_vaults() -> list[pathlib.Path]:
     if not OBSIDIAN_JSON.is_file():
         return []
@@ -784,6 +820,7 @@ def main() -> None:
     scheme = json.loads(SCHEME.read_text())
     raw = scheme["colours"]
     colours = {name: f"#{value.lower()}" for name, value in raw.items()}
+    fix_contrast(colours)
     rgb = {f"{name}_rgb": hex_to_rgb(value) for name, value in raw.items()}
     h, s, l = accent_hsl(raw["primary"])
 
