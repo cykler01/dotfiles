@@ -820,6 +820,9 @@ def main() -> None:
     scheme = json.loads(SCHEME.read_text())
     raw = scheme["colours"]
     colours = {name: f"#{value.lower()}" for name, value in raw.items()}
+    # primaryDim is only in newer caelestia-cli schemes; older ones (the 1.1.x
+    # release, which is what Fedora gets) stop short of it
+    colours.setdefault("primaryDim", colours["primary"])
     fix_contrast(colours)
     rgb = {f"{name}_rgb": hex_to_rgb(value) for name, value in raw.items()}
     h, s, l = accent_hsl(raw["primary"])

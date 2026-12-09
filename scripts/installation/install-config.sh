@@ -37,7 +37,7 @@ ln -sf "$DOTFILES_ROOT/config/youtube-music/themes/render.py" "$YM_TARGET/themes
 
 # The theme CSS is generated (not tracked), so render it once for a fresh setup
 if [ -f "$HOME/.local/state/caelestia/scheme.json" ]; then
-  python3 "$YM_TARGET/themes/render.py"
+  python3 "$YM_TARGET/themes/render.py" || echo "Colour render failed; it runs again on the next wallpaper change." >&2
 fi
 
 # Register the theme in the app config (Pear only loads CSS listed in options.themes)
@@ -62,14 +62,14 @@ PY
 mkdir -p "$HOME/.config/browsers"
 ln -sf "$DOTFILES_ROOT/config/browsers/render.py" "$HOME/.config/browsers/render.py"
 if [ -f "$HOME/.local/state/caelestia/scheme.json" ]; then
-  python3 "$HOME/.config/browsers/render.py"
+  python3 "$HOME/.config/browsers/render.py" || echo "Colour render failed; it runs again on the next wallpaper change." >&2
 fi
 
 # 7. Obsidian snippet (per-vault CSS)
 mkdir -p "$HOME/.config/obsidian"
 ln -sf "$DOTFILES_ROOT/config/obsidian/render.py" "$HOME/.config/obsidian/render.py"
 if [ -f "$HOME/.local/state/caelestia/scheme.json" ]; then
-  python3 "$HOME/.config/obsidian/render.py"
+  python3 "$HOME/.config/obsidian/render.py" || echo "Colour render failed; it runs again on the next wallpaper change." >&2
 fi
 
 echo "Hyprland, Caelestia, Pear Desktop, browser and Obsidian configurations successfully installed!"
