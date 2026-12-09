@@ -76,7 +76,22 @@ local function move_actions(win)
     end
 end
 
+-- The first of these paths that exists, for helpers that distros keep in
+-- different places: Arch puts them under /usr/lib, Fedora under /usr/libexec.
+-- Falls back to the first path so a missing one still fails loudly in the log.
+local function first_path(paths)
+    for _, p in ipairs(paths) do
+        local f = io.open(p)
+        if f then
+            f:close()
+            return p
+        end
+    end
+    return paths[1]
+end
+
 return {
+    first_path           = first_path,
     resizer              = resizer,
     resize_by_screen     = resize_by_screen,
     resize_active_window = resize_active_window,
