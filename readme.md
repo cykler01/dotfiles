@@ -8,6 +8,7 @@ This repository is mainly for personal use, but if you want to yoink things, go 
 Run these scripts from the `scripts/installation/` directory to set up your environment:
  - `appimages.sh` -> all appimages 
  - `pacman.sh` -> sysmtem uprade and installs all pacman packages 
+ - `dnf.sh` -> the same on Fedora: dnf packages, the Hyprland COPR, and Flathub for the AUR-only apps 
  - `install-bash.sh` -> bash scripts (cpcpl, pscpl) 
  - `install-config.sh` -> binds hyprland and caelestia config 
  - `install-fetch.sh` -> installs the fastfetch/spacefetch fetch combo (see below) 
