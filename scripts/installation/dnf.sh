@@ -16,6 +16,8 @@ sudo dnf copr enable -y sdegler/hyprland
 # /usr/bin/mpris-proxy is the file the Hyprland config runs; dnf installs
 # whichever package provides it. That only works for /usr/bin paths (dnf5
 # doesn't load the full file lists), so the libexec helpers go by name.
+# No polkit-gnome: Fedora retired it, and the caelestia shell has its own
+# polkit prompt, which another agent would only take over from.
 sudo dnf install -y --skip-unavailable \
   hyprland xdg-desktop-portal-hyprland kitty fish neovim git ufw \
   tesseract-langpack-eng \
@@ -26,7 +28,7 @@ sudo dnf install -y --skip-unavailable \
   firefox foot ffmpeg-free kdenlive \
   fastfetch python3 flatpak \
   wl-clipboard cliphist trash-cli gammastep \
-  polkit-gnome geoclue2-demos \
+  geoclue2-demos \
   /usr/bin/mpris-proxy
 
 # Not in Fedora's repos at all
