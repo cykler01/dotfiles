@@ -13,8 +13,9 @@ sudo dnf install -y 'dnf-command(copr)'
 sudo dnf copr enable -y sdegler/hyprland
 
 # --skip-unavailable: one renamed package shouldn't stop the rest installing.
-# The /usr/... entries are the files the Hyprland config runs; dnf installs
-# whichever package provides them, so the names can't drift out of step.
+# /usr/bin/mpris-proxy is the file the Hyprland config runs; dnf installs
+# whichever package provides it. That only works for /usr/bin paths (dnf5
+# doesn't load the full file lists), so the libexec helpers go by name.
 sudo dnf install -y --skip-unavailable \
   hyprland xdg-desktop-portal-hyprland kitty fish neovim git ufw \
   tesseract-langpack-eng \
@@ -25,8 +26,7 @@ sudo dnf install -y --skip-unavailable \
   firefox foot ffmpeg-free kdenlive \
   fastfetch python3 flatpak \
   wl-clipboard cliphist trash-cli gammastep \
-  /usr/libexec/polkit-gnome-authentication-agent-1 \
-  /usr/libexec/geoclue-2.0/demos/agent \
+  polkit-gnome geoclue2-demos \
   /usr/bin/mpris-proxy
 
 # Not in Fedora's repos at all
