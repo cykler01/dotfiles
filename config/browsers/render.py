@@ -38,6 +38,11 @@ TEMPLATE = """/* Caelestia palette for Zen/Firefox - generated, do not edit.
  */
 
 :root {{
+  /* Zen picks light or dark for its own chrome (the vertical tabs, the sidebar, menus) from its
+   * workspace gradient and light-dark(), not from our colours, so a light scheme still got a dark
+   * tab bar. Pin it to the scheme's mode */
+  color-scheme: {mode} !important;
+
   --cael-surface: {surface};
   --cael-surface-low: {surfaceContainerLow};
   --cael-surface-container: {surfaceContainer};
@@ -67,6 +72,23 @@ TEMPLATE = """/* Caelestia palette for Zen/Firefox - generated, do not edit.
   --tabpanel-background-color: {surface} !important;
   --zen-themed-toolbar-bg: {surface} !important;
   --zen-main-browser-background: {surface} !important;
+  --zen-main-browser-background-toolbar: {surface} !important;
+  --zen-browser-gradient-base: {surface} !important;
+  --toolbox-bgcolor: {surface} !important;
+  --toolbox-textcolor: {onSurface} !important;
+  --toolbox-bgcolor-inactive: {surface} !important;
+  --toolbox-textcolor-inactive: {onSurfaceVariant} !important;
+  --sidebar-background-color: {surface} !important;
+  --sidebar-text-color: {onSurface} !important;
+  --tab-selected-bgcolor: {surfaceContainerHigh} !important;
+  --tab-selected-textcolor: {onSurface} !important;
+  --tab-hover-background-color: {surfaceContainer} !important;
+  --toolbar-field-background-color: {surfaceContainerHigh} !important;
+  --toolbar-field-color: {onSurface} !important;
+  --toolbar-field-focus-background-color: {surfaceContainerHigh} !important;
+  --toolbar-field-focus-color: {onSurface} !important;
+  --arrowpanel-background: {surfaceContainer} !important;
+  --arrowpanel-color: {onSurface} !important;
   --zen-colors-primary: {primary} !important;
   --zen-colors-secondary: {surfaceContainer} !important;
   --zen-colors-tertiary: {surface} !important;
