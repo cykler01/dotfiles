@@ -1,9 +1,10 @@
 return {
+	windowRounding = 25,
+	windowOpacity = 0.95,
 	-- Apps
 	browser = "zen-browser",
 	editor = "code",
 	fileExplorer = "nautilus",
-	terminal = "foot --directory ~",
 
 	-- Touchpad
 	workspaceSwipeFingers = 3,
@@ -25,4 +26,5 @@ return {
 
 	-- Misc
 	kbShowSidebar = "SUPER + SHIFT + K",
+	kbEditor = {  },
 }
